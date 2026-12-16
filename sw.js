@@ -1,6 +1,6 @@
 // Só guarda arquivos estáticos da própria instalação. A API e links de login ficam fora.
 const prefix='labriga-'+self.registration.scope+'-'
-const version=prefix+'0cfdd7e8ce2ccdbb'
+const version=prefix+'d11140c0538a3356'
 const files=['index.html','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png']
 const url=file=>new URL(file,self.registration.scope).href
 self.addEventListener('push',event=>event.waitUntil((async()=>{

@@ -221,7 +221,7 @@ h1{text-wrap:balance;min-width:0;overflow-wrap:break-word;transform-origin:left;
 .lb button.is-error{color:var(--lb-error)}
 .lb button:is([aria-pressed=true],.is-success){color:var(--pr);background:var(--lb-tint)}
 /* Cabeçalho compacto e painel lateral */
-#lbToggle{margin-left:auto;width:44px;flex:none;background:var(--lb-white);color:var(--lb-purple);border-radius:50%}
+#lbToggle{margin-left:auto;width:44px;flex:none;background:none;color:var(--on-action);border:0;border-radius:50%}
 #lbTop,#lbDock,#lbSheet,nav#lbDrawer{position:fixed;background:var(--card);color:var(--fg);box-shadow:var(--lb-shadow);transition:transform var(--lb-time),opacity var(--lb-time)}
 #lbTop{top:0;inset-inline:0;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 16px 0;transform:translateY(-110%)}
 .lb-away #lbTop{transform:none}
@@ -460,6 +460,9 @@ html{scroll-padding-block:76px calc(128px + env(safe-area-inset-bottom))} .sport
 #tvStudio .tvMixer label{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;margin:0}
 #tvStudio .tvMixer input[type=range]{height:44px;padding:0;accent-color:var(--lb-purple);width:100%}
 #tvStudio #tvCrew p{margin:8px 0;font-size:14px}
+#tvMini{position:fixed;inset-inline-start:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:11;display:grid;grid-template-columns:minmax(0,1fr) auto;width:min(256px,calc(100% - 92px));padding:4px;background:var(--surface);color:var(--text);border-radius:16px;box-shadow:var(--lb-shadow)}
+#tvMini video{grid-column:1/-1;width:100%;max-height:25dvh;aspect-ratio:16/9;object-fit:contain;background:var(--ink-deep);border-radius:12px}
+#tvMini button{min-height:44px;padding:4px 8px;font-size:14px;line-height:1.2}
 </style><style>/* Início em coluna única. Os números do acervo ficam no Resumo. */
 .arenaNav,.reactionTray{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 0}
 #newsFeed :is(.arenaNav,.reactionTray) button{border-radius:22px;padding:8px 12px;font-size:13px;transition:background .24s ease,color .24s ease}
@@ -571,7 +574,7 @@ html{scroll-padding-block:76px calc(128px + env(safe-area-inset-bottom))} .sport
 #newsFeed button.lbMention{display:inline;padding:2px 4px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;background:none;border:0}
 #newsFeed .x1Launch,#x1Panel button,#x1Call button{background:var(--lb-purple);color:var(--lb-white);border:0;border-radius:14px;min-height:44px;padding:12px 16px;font-weight:700}
 #newsFeed .x1Launch{width:100%;margin:12px 0}
-#x1Panel,#x1Call{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--lb-shadow);padding:20px;overflow-wrap:anywhere}
+#x1Panel,#x1Call{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:20px;padding:20px;overflow-wrap:anywhere}
 #x1Panel{width:min(510px,94vw);max-height:90dvh;margin:auto}
 #x1Panel::backdrop{background:var(--tone-0d0528aa)}
 #x1Panel header,#x1Panel form,#x1Call{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -595,14 +598,14 @@ html{scroll-padding-block:76px calc(128px + env(safe-area-inset-bottom))} .sport
 </style><style>/* Hallmark · scope: app · genre: atmospheric · theme: LABRIGA custom · signature: radar X1 · v2.0.0 */
 /* Critique: o tempo acompanha a órbita e os controles ficam fora da área animada. */
 :root{
- --duel-night:#0e0919;--duel-violet:#341457;--duel-gold:#ffda82;--duel-text:#fffaff;
+ --duel-night:#0e0919;--duel-violet:#341457;--duel-gold:#ffda82;
  --duel-dim:#d7c7f6;--duel-line:#c398ff42;--duel-wave:#b276ff;--duel-mask:#09030ed9;
  --duel-glint:#fff8df;--duel-red:#ef314c;--duel-shade:#0c0419aa;--duel-glow:#b377ff40;
  --duel-none:transparent;--duel-face:inherit;--duel-ink:#23132e;--duel-edge:18px
 }
 html,body{overflow-x:clip}
 body :is(button,summary,input,select,a,[tabindex]):focus-visible{outline:3px solid var(--duel-wave);outline-offset:2px}
-#x1Panel,#lbSettings{background:var(--card);color:var(--fg);border:1px solid var(--bd);width:min(94%,460px);max-width:100%;padding:0;margin:auto;border-radius:24px;max-height:92dvh;overscroll-behavior:contain;box-shadow:var(--lb-shadow);overflow:auto}
+#x1Panel,#lbSettings{background:var(--card);color:var(--fg);border:1px solid var(--bd);width:min(94%,460px);max-width:100%;padding:0;margin:auto;border-radius:24px;max-height:92dvh;overscroll-behavior:contain;overflow:auto}
 #x1Panel::backdrop,#lbSettings::backdrop{background:var(--duel-mask);}
 #x1Panel .xHead,#lbSettings .xHead{color:var(--fg);display:flex;align-items:center;justify-content:space-between;position:sticky;top:env(safe-area-inset-top);z-index:3;padding:8px 16px;background:var(--card);gap:8px}
 #x1Panel .xHead button,#lbSettings .xHead button,#x1Panel .xText{color:inherit;background:var(--duel-none);padding:8px;min-height:44px;border:0}
@@ -616,7 +619,7 @@ body :is(button,summary,input,select,a,[tabindex]):focus-visible{outline:3px sol
 #x1Panel .xWide{width:100%;margin-top:8px}
 #x1Panel .xList{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
 #x1Panel .xList strong{flex:1;min-width:0;overflow-wrap:anywhere}
-#x1Panel.xStage{background:radial-gradient(ellipse at 50% 32%,var(--duel-violet),var(--duel-night) 68%);color:var(--duel-text);border-color:var(--duel-line);text-align:center}
+#x1Panel.xStage{background:radial-gradient(ellipse at 50% 32%,var(--duel-violet),var(--duel-night) 68%);color:var(--on-action);border-color:var(--duel-line);text-align:center}
 #x1Panel.xStage .xHead{color:var(--duel-dim);background:var(--duel-night)}
 #x1Panel.xStage .xHead b{color:var(--duel-gold)}
 #x1Panel.xStage h2{font-size:clamp(22px,6vw,32px);color:inherit;margin:12px 0 4px;min-width:0;text-wrap:balance;overflow-wrap:break-word;font-weight:850;line-height:1.1}
@@ -641,7 +644,7 @@ body :is(button,summary,input,select,a,[tabindex]):focus-visible{outline:3px sol
 .xVersus .xFace{width:88%;margin-bottom:12px}
 .xVersus strong{display:block;overflow-wrap:anywhere}
 .xVersus em{font-weight:900;color:var(--duel-gold);font-size:36px;animation:xDetect .5s both}
-#x1Mini{position:fixed;bottom:calc(var(--lb-bottom) + 86px);left:max(16px,calc(50% - 230px));background:var(--duel-night);color:var(--duel-text);box-shadow:var(--lb-shadow);border:1px solid var(--duel-wave);border-radius:32px;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 8px;max-width:calc(100% - 112px);z-index:11;font-size:14px}
+#x1Mini{position:fixed;bottom:calc(var(--lb-bottom) + 86px);left:max(16px,calc(50% - 230px));background:var(--duel-night);color:var(--on-action);border:1px solid var(--duel-wave);border-radius:32px;display:flex;align-items:center;gap:8px;padding:4px 16px 4px 8px;max-width:calc(100% - 112px);z-index:11;font-size:14px}
 #x1Mini time{color:var(--duel-gold);font-variant-numeric:tabular-nums}
 .lb-layer #x1Mini,body:has(dialog[open]) #x1Mini{display:none}
 #lbSettings label,#lbSettings .permRow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--bd);padding:12px 0}
@@ -829,9 +832,46 @@ const Liga=(()=>{
    return a.id-b.id
   })
  }
+
+ // Registro exclusivo de simulações. O papel selecionado não autentica ninguém.
+ function review(t,i,{kind,actor,score,note='',proof,until},now=Date.now()){
+  const m=t.stages.at(-1)?.games[i],r=m?.review
+  if(!m||t.closed||m.score)throw Error('Partida indisponível.')
+  const stamp=new Date(now).toISOString(),entry={kind,stamp}
+  if(kind==='deadline'){
+   if(r)throw Error('Já existe uma análise.')
+   if(until){
+    const limit=Date.parse(until)
+    if(!(limit>now)||new Date(limit).getUTCFullYear()>2199)throw Error('Informe um prazo futuro.')
+    entry.until=m.deadline=new Date(limit).toISOString()
+   }else delete m.deadline
+  }else if(kind==='submit'){
+   if(r||![m.a,m.b].includes(actor)||Date.parse(m.deadline)<=now)throw Error('Envio duplicado, fora do prazo ou participante inválido.')
+   if(typeof proof!=='string'||proof.length>200000||!/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+=*$/.test(proof))throw Error('Anexe uma imagem válida e menor.')
+   result({...t,stages:[{...t.stages.at(-1),games:[{}]}]},0,score)
+   entry.actor=actor;entry.score=[...score];entry.proof=proof
+   m.review={status:'pending',actor,score:[...score],index:m.audit?.length||0}
+  }else{
+   if(!r)throw Error('Não há análise pendente.')
+   const decision=['approve','reject'].includes(kind)
+   if(decision?r.status!=='disputed'||actor!=='audit':r.status!=='pending'||!['confirm','dispute'].includes(kind)||actor!==(r.actor===m.a?m.b:m.a))throw Error('Ação indisponível para este papel.')
+   if(kind!=='confirm'){
+    if(typeof note!=='string'||!note.trim()||note.length>300)throw Error('Justifique a decisão em até 300 caracteres.')
+    entry.note=note.trim()
+   }
+   entry.actor=actor
+   if(kind==='dispute')r.status='disputed'
+   else{
+    delete m.review
+    if(kind!=='reject')result(t,i,r.score)
+   }
+  }
+  ;(m.audit??=[]).push(entry)
+ }
  function result(t,i,score){
   const stage=t.stages.at(-1),match=stage.games[i]
   if(!match||t.closed)throw Error('Partida indisponível.')
+  if(match.review)throw Error('Resolva a análise antes de alterar o placar.')
   if(score===null){delete match.score;delete match.stats;return}
   if(!Array.isArray(score)||score.length!==2||!score.every(n=>Number.isInteger(n)&&n>=0&&n<=999))throw Error('Informe os dois placares entre 0 e 999.')
   if(stage.ko&&score[0]===score[1])throw Error('Informe o placar decisivo, incluindo o desempate.')
@@ -875,7 +915,7 @@ const Liga=(()=>{
   else knockout(t,ids)
  }
  // Recalcula confrontos e campeão na importação. O arquivo só fornece regras e placares.
- function restore(data){
+ function restore(data,local=false){
   if(data.registration===true){
    const {name,format,groups,twice,win,tie,draw,shuffle}=data
    if(!name?.trim()||name.length>80||!['league','groups','cup'].includes(format))throw Error('Revise o nome e o formato.')
@@ -892,6 +932,13 @@ const Liga=(()=>{
    stage.games.forEach((m,j)=>{
     const expected=t.stages[i].games[j]
     if(m.a!==expected.a||m.b!==expected.b)throw Error('Confronto inválido.')
+    if(local&&Array.isArray(m.audit)){
+     for(const record of m.audit){
+      if(expected.score)result(t,j,null)
+      review(t,j,record,Date.parse(record.stamp))
+     }
+     if(expected.score)result(t,j,null)
+    }
     if(m.score)result(t,j,m.score)
     details(expected,m.when,m.stats)
    })
@@ -899,7 +946,7 @@ const Liga=(()=>{
   if(data.closed){advance(t);if(!t.closed)throw Error('Final incompleta.')}
   return t
  }
- return {create,table,result,advance,restore,details,leaders}
+ return {create,table,review,result,advance,restore,details,leaders}
 })()
 if(typeof module!=='undefined')module.exports=Liga
 </script><script>// Acervo derivado: a planilha permanece intacta. Cada partida é reconstruída
@@ -1500,6 +1547,64 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
  const write=(op,args={})=>rpc('community_act',{op,...args})
  const button=(op,label)=>'<button type="button" data-social="'+esc(op)+'">'+esc(label)+'</button>'
  const panel=()=>$('#communityPanel')
+ let dmAccount=null,dmTimer,dmReady=false,dmPeer=null,dmSeq=0
+ const dm=(op,peer=null,content=null,cursor_id=null)=>rpc('dm',{op,peer,content,cursor_id})
+ function dmMount(){
+  clearTimeout(dmTimer)
+  dmReady=false;dmAccount=SS?.id;dmPeer=null
+  const owner=dmAccount, tools=$('#communityTools')
+  if(!owner||!tools)return
+  const active=()=>SS?.id===owner&&tools.isConnected&&dmAccount===owner
+  async function refresh(){
+   if(!active())return
+   try{
+    if(!document.hidden&&!writing){
+     if(dmPeer&&mode==='dm')await dmThread(dmPeer,'thread',null,true)
+     const r=await dm('count')
+     if(!active()||!Number.isInteger(r?.unread))return
+     if(r.saved===true)window.lbSavedReady?.(owner)
+     dmReady=true
+     if(!$('#dmEntry')){
+      tools.insertAdjacentHTML('afterend','<div id="dmEntry" aria-live="polite"></div>')
+     }
+     const box=$('#dmEntry')
+     if(box)box.innerHTML=button('inbox','Mensagens'+(r.unread?' ('+r.unread+(r.unread===1?' não lida)':' não lidas)'):''))
+     if(mode==='inbox')await dmInbox()
+    }
+   }catch{if(!dmReady)return}
+   if(active())dmTimer=setTimeout(refresh,mode==='dm'?5500:20000)
+  }
+  refresh()
+ }
+ async function dmInbox(){
+  const token=++version,owner=SS?.id
+  const r=await dm('inbox')
+  if(token!==version||owner!==SS?.id||!panel())return
+  mode='inbox';dmPeer=null
+  show('<section class="newsPost"><h2>Mensagens</h2>'+button('discover','Buscar jogador')+
+   (r.threads.map(t=>'<p>'+button('dm:'+t.id,'@'+t.handle+(t.unread?' ('+t.unread+(t.unread===1?' não lida)':' não lidas)'):''))+'</p>').join('')||'<p>Nenhuma conversa ainda. Encontre um jogador pelo perfil.</p>')+'</section>')
+ }
+ async function dmThread(id,op='thread',content=null,quiet=false,cursor=null){
+  const seq=++dmSeq,token=quiet?version:++version,owner=SS?.id
+  const r=await dm(op,id,content,cursor)
+  if(seq!==dmSeq||token!==version||owner!==SS?.id||!panel())return
+  mode='dm';dmPeer=id
+  const row=m=>'<p><b>'+esc(m.mine?'Você':'@'+r.handle)+'</b> '+esc(m.body)+'<br><small>'+esc(new Date(m.sent).toLocaleString('pt-BR'))+(m.mine&&m.read?' / Lida':'')+'</small></p>'
+  const list=r.messages.map(row).join('')
+  const block=button((r.blocked?'unblock:':'block:')+id,r.blocked?'Desbloquear mensagens':'Bloquear mensagens')
+  const more=r.messages.length===50?button('older:'+r.messages[0].token,'Mensagens anteriores'):''
+  if(!quiet||!$('#dmLog')||$('#dmLog').dataset.disabled!==String(r.disabled)){
+   show('<section class="newsPost"><h2>@'+esc(r.handle)+'</h2>'+button('inbox','Conversas')+block+
+    '<div id="dmLog" data-disabled="'+r.disabled+'" role="log" style="overflow-wrap:anywhere">'+more+(list||'<p>Comece a conversa.</p>')+'</div>'+
+    (r.disabled?'<p>Envio indisponível.</p>':cursor?button('dm:'+id,'Voltar às recentes'):'<form id="dmForm"><textarea aria-label="Mensagem privada" required maxlength="1000" name="body" placeholder="Mensagem privada"></textarea><button>Enviar</button></form>')+'</section>')
+   if(cursor)dmPeer=null
+   if(!quiet)$('#dmForm')?.scrollIntoView({block:'nearest'})
+  }else if(list&&$('#dmLog').innerHTML!==more+list)$('#dmLog').innerHTML=more+list
+  if(!document.hidden&&!cursor&&r.messages.some(m=>!m.mine&&!m.read)){
+   const bounds=$('#dmLog').getBoundingClientRect()
+   if(bounds.bottom>0&&bounds.bottom<=innerHeight)await dm('seen',id,null,r.messages.at(-1).token).catch(()=>{})
+  }
+ }
  const memberId=m=>m.author||m.id
  const avatar=m=>'<span class="socialAvatar" aria-hidden="true">'+esc(Array.from(m.display_name.trim())[0]?.toUpperCase()||'@')+'</span>'
  const identity=m=>'<b>'+esc(m.display_name)+'</b><small>@'+esc(m.handle)+'</small>'
@@ -1516,7 +1621,7 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
   $('#newsFeed').classList.remove('socialOpen')
  }
  function mount(hooks){
-  feed=hooks;close()
+  feed=hooks;close();$('#dmEntry')?.remove();dmMount()
   $('#communityTools').innerHTML=button('compose','Publicar')+button('discover','Jogadores')+button('me','Meu perfil')
  }
  function show(content){
@@ -1561,7 +1666,7 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
   person=id;mode='profile'
   show('<article class="newsPost"><div class="socialRow">'+avatar(m)+'<div>'+identity(m)+'</div>'+
    (m.mine?button('edit','Editar'):follow(m)+'<button data-x1="direct:'+esc(m.id)+'">Desafiar</button>')+'</div>'+
-   (m.posts>0?'<p>Primeira publicação</p>':'')+
+   (dmReady&&SS?.id===dmAccount&&!m.mine?button('dm:'+m.id,'Mensagem privada'):'')+(m.posts>0?'<p>Primeira publicação</p>':'')+
    trophies.map(a=>'<p>🏆 '+esc(a.title)+' · por @usuário</p>').join('')+
    (m.player?button('history',m.player+' no Memorial'):'')+
    '<div class="socialCounts">'+button('followers',m.followers+' seguidores')+button('following',m.follows+' seguindo')+
@@ -1583,6 +1688,13 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
  }
  async function action(value){
   const [k,id]=value.split(':')
+  if(['inbox','dm','block','unblock','older'].includes(k)){
+   if(!dmReady||!SS||SS.id!==dmAccount)return go('a')
+   if(k==='inbox')return dmInbox()
+   if(k==='older')return dmThread(person,'thread',null,false,id)
+   person=id
+   return dmThread(id,k==='dm'?'thread':k)
+  }
   if(k==='close')return close()
   if(k==='discover'){person=null;return directory()}
   if(k==='mention'){
@@ -1643,12 +1755,16 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
  })
  root.addEventListener('submit',e=>{
   const form=e.target
-  if(!form.matches('#socialSearch,#socialProfile,#socialCompose'))return
+  if(!form.matches('#socialSearch,#socialProfile,#socialCompose,#dmForm'))return
   e.preventDefault()
   handle(form.querySelector('button:not([type])'),async()=>{
    const data=new FormData(form)
    if(form.id==='socialSearch')return directory(scope,data.get('q').trim().replace(/^@/,''))
    if(!SS)return go('a')
+   if(form.id==='dmForm'){
+    if(!dmPeer||SS.id!==dmAccount)return close()
+    return dmThread(dmPeer,'send',data.get('body').trim())
+   }
    if(form.id==='socialCompose'){
     const content=data.get('body').trim()
     if(!content)throw Error('Escreva sua mensagem.')
@@ -1932,7 +2048,9 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
    const prev=state?.mine,prior=incoming
    const init=!state
    state=result;window.lbRanked=!!result.ranked
-   if(result.matchmaking)window.lbQueueSupport?.(owner)
+   if(Object.hasOwn(result,'noticeStamp'))window.lbNoticeSync?.(owner,result.noticeStamp)
+   if(result.matchmaking)window.lbQueueSupport?.(owner,!!result.presence)
+   else window.lbQueueReset?.()
    if(init&&result.version>=2){
     if(result.audience)pref.mode=result.audience
     save();register(true)
@@ -2334,6 +2452,40 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
  function bookmarks(){
   try{return new Set(JSON.parse(localStorage.getItem('lb-saved-posts:'+SS.id)||'[]'))}catch{return new Set()}
  }
+ let supportedOwner='',lastSavedSync=0
+ const savedBusy=new Set()
+ const pendingKey=id=>'lb-saved-queue:'+id
+ function queued(id){return JSON.parse(localStorage.getItem(pendingKey(id))||'{}')}
+ async function syncSaved(id){
+  if(!id||id!==SS?.id||id!==supportedOwner||savedBusy.has(id))return
+  savedBusy.add(id)
+  let again=false
+  try{
+   const pending=queued(id),init='lb-saved-imported:'+id
+   const changes=localStorage.getItem(init)?pending:{...Object.fromEntries([...bookmarks()].map(k=>[k,true])),...pending}
+   const rows=await sb('/rest/v1/rpc/lb_saved_posts',{method:'POST',body:{changes}})
+   if(SS?.id!==id||!Array.isArray(rows))return
+   const rest=queued(id),next=new Set(rows)
+   for(const [k,on] of Object.entries(rest)){
+    if(pending[k]===on)delete rest[k]
+    if(on)next.add(k);else next.delete(k)
+   }
+   const changed=[...bookmarks()].some(k=>!next.has(k))||bookmarks().size!==next.size
+   localStorage.setItem('lb-saved-posts:'+id,JSON.stringify([...next]))
+   localStorage.setItem(init,'1')
+   localStorage.setItem(pendingKey(id),JSON.stringify(rest))
+   lastSavedSync=Date.now()
+   again=Object.keys(rest).length>0
+   if(changed&&$('#newsItems'))display(false)
+  }catch{if(SS?.id===id&&tab==='saved')vnote('Exibindo os salvos deste aparelho. Sincronização pendente.')}
+  finally{savedBusy.delete(id);if(again)syncSaved(id)}
+ }
+ window.lbSavedReady=id=>{
+  if(id!==SS?.id)return
+  if(supportedOwner!==id)lastSavedSync=0
+  supportedOwner=id
+  if(Date.now()-lastSavedSync>60000)syncSaved(id)
+ }
  function card(raw){
   const p=story(raw)
   const stamp=p.n?'Acervo • Edição #'+p.n:(p.tournament?'Atualizado em ':'')+date(p.posted_at)
@@ -2563,6 +2715,7 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
    const set=bookmarks()
    if(set.has(k))set.delete(k);else set.add(k)
    try{localStorage.setItem('lb-saved-posts:'+SS.id,JSON.stringify([...set]))}catch{return vnote('Sem espaço para salvar neste aparelho.')}
+   try{localStorage.setItem(pendingKey(SS.id),JSON.stringify({...queued(SS.id),[k]:set.has(k)}));syncSaved(SS.id)}catch{return vnote('Alteração salva apenas neste aparelho.')}
    button.textContent=set.has(k)?'Remover dos salvos':'Salvar'
    if(tab==='saved')display()
    return vnote(set.has(k)?'Publicação salva neste aparelho.':'Publicação removida dos salvos.')
@@ -2596,7 +2749,7 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
    channel('')
    if(['tab-following','tab-saved'].includes(cmd)&&!SS)return go('a')
    lbCommunity.close()
-   tab=cmd.slice(4);page=6;display(false);return load()
+   tab=cmd.slice(4);page=6;display(false);if(tab==='saved')syncSaved(SS?.id);return load()
   }
   if(cmd==='reload')return load()
   if(cmd==='summary')return go('u')
@@ -2681,12 +2834,59 @@ const _vn=vnote;vnote=function(m){_vn(m);if(/Voto registrado|Gol adicionado/.tes
 })()
 </script><script>draw()</script><script>// Montada somente quando a API do ambiente anuncia suporte à fila.
 ;(()=>{
-let owner=null,timer,clock,request=0
+let owner=null,timer,clock,request=0,presence=false,retire
 function stop(){
  clearTimeout(timer);clearInterval(clock);request++
 }
-window.lbQueueReset=()=>{owner=null;stop();document.querySelector('#matchQueue')?.remove()}
-window.lbQueueSupport=account=>{owner=account;window.lbQueueMount()}
+window.lbQueueReset=()=>{retire?.();owner=null;presence=false;stop();document.querySelector('#matchQueue')?.remove()}
+window.lbQueueSupport=(account,enabled)=>{owner=account;presence=enabled;window.lbQueueMount()}
+function mountPresence(box){
+ if(!presence||!globalThis.crypto?.randomUUID)return
+ retire?.()
+ const device_id=crypto.randomUUID(),account=owner
+ const panel=document.createElement('div')
+ panel.innerHTML='<h3>Na Arena</h3><label><input type="checkbox"> Mostrar meu perfil enquanto estou aqui</label><p>Ao ativar, jogadores compatíveis veem seu estado. A presença expira em até 45 segundos sem conexão.</p><div></div>'
+ box.append(panel)
+ const toggle=panel.querySelector('input'),list=panel.querySelector('div')
+ const labels={live:'Transmitindo',playing:'Em partida',waiting:'Procurando partida',available:'Disponível',invited:'Em negociação'}
+ let timeout,pending=false,closed=false,again=false,advertised=false
+ function active(){return !closed&&box.isConnected&&account===SS?.id&&toggle.checked&&!document.hidden}
+ async function signal(){
+  clearTimeout(timeout)
+  if(pending){again=true;return}
+  const visible=active()
+  if(!visible)list.replaceChildren()
+  if(account!==SS?.id||(!visible&&!advertised))return
+  advertised=visible;pending=true
+  try{
+   const rows=await sb('/rest/v1/rpc/lb_arena_presence',{method:'POST',body:{device_id,visible}})
+   if(!visible||!active())return
+   const items=rows.map(r=>{
+    const el=document.createElement(r.status==='available'?'button':'p')
+    el.textContent='@'+r.handle+' / '+labels[r.status]
+    if(r.status==='available'){el.dataset.x1='direct:'+r.id;el.textContent='Desafiar @'+r.handle}
+    return el
+   })
+   if(!items.length)list.textContent='Nenhum adversário visível agora.'
+   else list.replaceChildren(...items)
+  }catch{if(active())list.textContent='Presença indisponível. Tentando reconectar.'}
+  finally{
+   pending=false
+   if(again){again=false;signal()}
+   else if(active())timeout=setTimeout(signal,15000)
+  }
+ }
+ const observer=new MutationObserver(()=>{if(!box.isConnected)dispose()})
+ function dispose(){
+  if(closed)return
+  closed=true;observer.disconnect();document.removeEventListener('visibilitychange',signal)
+  signal()
+ }
+ retire=dispose
+ observer.observe(document.querySelector('#out'),{childList:true,subtree:true})
+ document.addEventListener('visibilitychange',signal)
+ toggle.onchange=signal
+}
 window.lbQueueMount=()=>{
  const arena=document.querySelector('#sportSort')
  if(!arena||!SS||owner!==SS.id||document.getElementById('matchQueue'))return
@@ -2694,6 +2894,7 @@ window.lbQueueMount=()=>{
  box.id='matchQueue'
  box.innerHTML='<h3>Busca de adversário</h3><select aria-label="Preferência de partida"><option value="rapido">X1 rápido</option><option value="amistoso">Amistoso</option><option value="treino">Treino</option>'+(window.lbRanked?'<option value="ranqueado">X1 ranqueado</option>':'')+'</select><button>Procurar</button><p role="status">Somente jogadores buscando o mesmo modo. A partida exige aceite.</p>'
  arena.previousElementSibling.before(box)
+ mountPresence(box)
  const btn=box.querySelector('button'),mode=box.querySelector('select'),info=box.querySelector('p')
  let waiting=false
  async function run(action){
@@ -2702,21 +2903,23 @@ window.lbQueueMount=()=>{
   const id=request
   btn.disabled=true;mode.disabled=true
   try{
-   const r=await sb('/rest/v1/rpc/lb_matchmaking',{method:'POST',body:{action,preference:mode.value}})
+   const r=await sb('/rest/v1/rpc/lb_matchmaking',{method:'POST',body:{action:action==='resume'?'pulse':action,preference:mode.value}})
    if(id!==request||!box.isConnected||owner!==SS?.id)return
    waiting=r.status==='waiting'
    if(waiting){
+    if(r.mode)mode.value=r.mode
     const start=Date.now()-r.seconds*1000
     const update=()=>{if(!box.isConnected||owner!==SS?.id)return stop();info.textContent='Procurando há '+Math.floor((Date.now()-start)/1000)+' s'}
     update();clock=setInterval(update,1000);timer=setTimeout(()=>run('pulse'),12000)
    }else if(r.status==='game'){
     info.textContent='Há um desafio ativo.'
-    document.querySelector('[data-x1="view"]')?.click()
-   }else info.textContent='Busca encerrada.'
+    if(action!=='resume')document.querySelector('[data-x1="view"]')?.click()
+   }else if(action!=='resume')info.textContent='Busca encerrada.'
   }catch{info.textContent='Não foi possível confirmar a busca. Sem conexão, a vaga expira em 40 segundos.'}
   finally{if(request===id){btn.disabled=false;mode.disabled=waiting;btn.textContent=waiting?'Cancelar busca':'Procurar'}}
  }
  btn.onclick=()=>run(waiting?'cancel':'join')
+ if(presence)run('resume')
 }
 })()
 </script><script>// Eventos observados neste aparelho. Somente referências e textos públicos.
@@ -2741,6 +2944,28 @@ window.lbQueueMount=()=>{
    if(dialog?.open)paint()
   }
  }
+ let accountId=null,lastStamp,serial=0,retryAfter=0
+ async function pull(){
+  const owner=accountId
+  if(!owner||SS?.id!==owner)return
+  const turn=++serial
+  const seen=read().filter(n=>n.read&&n.type==='X1'&&n.pending).map(n=>n.id)
+  try{
+   const rows=await sb('/rest/v1/rpc/lb_notices',{method:'POST',body:{seen_keys:seen}})
+   if(SS?.id!==owner||turn!==serial||!Array.isArray(rows))return
+   const entries=read(), merged=new Map(entries.map(n=>[n.type+':'+n.id,n]))
+   for(const n of rows){
+    const k='X1:'+n.id,old=merged.get(k)
+    merged.set(k,{...n,type:'X1',read:n.read||!!old?.read,pending:!n.read&&!!old?.read})
+   }
+   save([...merged.values()].sort((a,b)=>b.at-a.at))
+   if(dialog?.open)paint()
+  }catch{if(turn===serial){lastStamp=undefined;retryAfter=Date.now()+60000}}
+ }
+ window.lbNoticeSync=(owner,stamp)=>{
+  if(!owner||owner!==SS?.id||accountId===owner&&(lastStamp===stamp||Date.now()<retryAfter))return
+  accountId=owner;lastStamp=stamp;pull()
+ }
  function paint(){
   const items=read(),account=key()
   dialog.replaceChildren()
@@ -2752,7 +2977,7 @@ window.lbQueueMount=()=>{
   add('button','Fechar',()=>dialog.close())
   add('h2','Notificações')
   add('p','Atividades detectadas nesta conta e neste dispositivo.')
-  add('button','Marcar todas como lidas',()=>{save(items.map(n=>({...n,read:true})));paint()}).disabled=!items.some(n=>!n.read)
+  add('button','Marcar todas como lidas',()=>{save(items.map(n=>({...n,read:true,pending:n.pending||!n.read})));paint();pull()}).disabled=!items.some(n=>!n.read)
   const select=add('select','');select.setAttribute('aria-label','Categoria')
   select.add(new Option('Todas as categorias',''))
   for(const type of new Set(items.map(n=>n.type)))select.add(new Option(type,type))
@@ -2761,7 +2986,7 @@ window.lbQueueMount=()=>{
   if(!subset.length)add('p','Nenhuma atividade registrada nesta seleção.')
   for(const n of subset){
    add('small',n.type+' / '+new Date(n.at).toLocaleString('pt-BR'))
-   const mark=()=>{n.read=true;save(items)}
+   const mark=()=>{n.read=true;n.pending=true;save(items);pull()}
    add('button',n.label,()=>{
     mark();dialog.close()
     if(n.type==='Ao vivo')window.lbTV('',n.id)
@@ -2774,10 +2999,10 @@ window.lbQueueMount=()=>{
  button.onclick=()=>{
   if(!key())return go('a')
   dialog=document.createElement('dialog');dialog.id='lbActivity';dialog.setAttribute('aria-label','Notificações')
-  document.body.append(dialog);dialog.onclose=()=>dialog.remove()
-  filter='';paint();dialog.showModal()
+  document.body.append(dialog);dialog.onclose=e=>e.target.remove()
+  filter='';paint();dialog.showModal();pull()
  }
- window.lbNoticeRefresh=()=>{if(dialog?.open)dialog.close();refresh()}
+ window.lbNoticeRefresh=()=>{if(accountId!==SS?.id){accountId=null;lastStamp=undefined;serial++}if(dialog?.open)dialog.close();refresh()}
  refresh()
 })()
 
@@ -3702,6 +3927,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
    const old=before?.stages[j]?.games[k]
    const title=stage.title+' / '+t.players[m.a]+' × '+t.players[m.b]+' / jogo '+(k+1)
    if((old?.score||m.score)&&String(old?.score)!==String(m.score))changes.push(title+' / '+(old?.score?.join(' × ')||'sem placar')+' para '+(m.score?.join(' × ')||'sem placar'))
+   if((m.audit?.length||0)>(old?.audit?.length||0))changes.push(title+' / '+auditLabels[m.audit.at(-1).kind])
    if(old&&old.when!==m.when)changes.push(title+' / agendamento alterado')
    if(old&&JSON.stringify(old.stats)!==JSON.stringify(m.stats))changes.push(title+' / súmula alterada')
   }
@@ -3885,6 +4111,42 @@ window.lbSport={arena,profile,duel,buttons,summarize}
  }
  // Horários são gravados em UTC e apresentados no fuso local do aparelho.
  const fields=['Assistências','Amarelos','Vermelhos','Jogos de suspensão aplicados']
+
+ const auditLabels={deadline:'Prazo alterado',submit:'Placar enviado',confirm:'Confirmado pelo adversário',dispute:'Enviado à auditoria',approve:'Aceito pela auditoria',reject:'Rejeitado pela auditoria'}
+ function reviews(t,m,i,editable){
+  if(online||(!m.audit?.length&&(!editable||m.score)))return ''
+  const r=m.review,can=editable&&!m.score,late=Date.parse(m.deadline)<=Date.now()
+  const title=r?(r.status==='pending'?'Aguardando confirmação':'Em auditoria')+' / '+r.score.join(' × '):!can?'Histórico de análise':m.deadline?(late?'Prazo vencido em ':'Prazo até ')+time(m.deadline):'Prazo e confirmação local'
+  const log=(m.audit||[]).map(a=>'<p>'+esc(time(a.stamp))+' / '+auditLabels[a.kind]+(a.until?' / '+esc(time(a.until)):'')+(Number.isInteger(a.actor)?' / '+esc(t.players[a.actor]):'')+(a.score?' / '+a.score.join(' × '):'')+(a.note?' / '+esc(a.note):'')+'</p>'+(a.proof?'<img style="max-width:100%" loading="lazy" alt="Prova do placar" src="'+esc(a.proof)+'">':'')).join('')
+  const form=body=>'<form data-review="'+i+'">'+body+'</form>'
+  const why='<label>Justificativa<textarea name="note" required maxlength="300"></textarea></label>'
+  let actions=''
+  if(can&&!r)actions=form('<label>Prazo local de envio<input type="datetime-local" name="until" required></label><button value="deadline">Definir prazo</button>')+
+   (late?'':form('<label>Quem envia<select name="actor">'+[m.a,m.b].map(id=>'<option value="'+id+'">'+esc(t.players[id])+'</option>').join('')+'</select></label>'+
+    [m.a,m.b].map(id=>'<label>Gols de '+esc(t.players[id])+'<input type="number" min="0" max="999" required name="goals"></label>').join('')+
+    '<label>Print do placar<input name="proof" type="file" required accept="image/jpeg,image/webp,image/png"></label><button value="submit">Enviar para confirmação</button>'))
+  if(can&&r){
+   const id=r.actor===m.a?m.b:m.a
+   actions=r.status==='pending'?form('<p>Resposta de '+esc(t.players[id])+'</p><input type="hidden" name="actor" value="'+id+'"><button value="confirm" formnovalidate>Confirmar</button>'+why+'<button value="dispute">Contestar</button>'):
+    form('<p>Decisão da auditoria local</p>'+why+'<button value="approve">Aceitar placar</button><button value="reject">Rejeitar e reabrir</button>')
+  }
+  return '<details class="matchReport"><summary>'+esc(title)+'</summary><p>Simulação neste aparelho. Os papéis são locais. A prova fica na cópia JSON.</p>'+log+actions+'</details>'
+ }
+ async function proofImage(file){
+  if(!file?.size||file.size>8000000||!['image/jpeg','image/webp','image/png'].includes(file.type))throw Error('Escolha uma foto de até 8 MB.')
+  const image=await createImageBitmap(file)
+  try{
+   const canvas=document.createElement('canvas')
+   for(const size of [1100,840,640]){
+    const scale=Math.min(1,size/Math.max(image.width,image.height))
+    canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale))
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height)
+    const proof=canvas.toDataURL('image/jpeg',.82)
+    if(proof.length<=200000)return proof
+   }
+   throw Error('Recorte a imagem e tente novamente.')
+  }finally{image.close()}
+ }
  function report(t,m,i,edit){
   const date=m.when?new Date(m.when):null
   const value=date?new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,16):''
@@ -3947,11 +4209,12 @@ window.lbSport={arena,profile,duel,buttons,summarize}
   const rounds=Array.from(new Set(stage.games.map(m=>m.r)))
   const games=stage.games.map((m,i)=>{
    if(m.r!==round)return ''
-   const input=(id,k)=>'<input type="number" inputmode="numeric" min="0" max="999" required aria-label="Gols de '+esc(t.players[id])+'" value="'+(m.score?.[k]??'')+'" '+(edit?'':'disabled')+'>'
+   const manual=edit&&!m.review&&!m.deadline
+   const input=(id,k)=>'<input type="number" inputmode="numeric" min="0" max="999" required aria-label="Gols de '+esc(t.players[id])+'" value="'+(m.score?.[k]??'')+'" '+(manual?'':'disabled')+'>'
    return '<form class="ligaMatch" data-match="'+i+'">'+(stage.ko||t.groups===1?'':'<small>'+group(m.g)+'</small>')+
     '<div><span>'+team(t,m.a)+'</span>'+input(m.a,0)+' × '+input(m.b,1)+'<span>'+team(t,m.b)+'</span></div>'+
-    (edit?'<button>'+(m.score?'Atualizar':'Salvar placar')+'</button>'+(m.score?button('clear:'+i,'Limpar'):''):'')+
-    (online&&online.published&&!m.score&&!t.closed?button('tv:'+i,'LABRIGA TV'):'')+'</form>'+report(t,m,i,edit)
+    (manual?'<button>'+(m.score?'Atualizar':'Salvar placar')+'</button>'+(m.score?button('clear:'+i,'Limpar'):''):'')+
+    (online&&online.published&&!m.score&&!t.closed?button('tv:'+i,'LABRIGA TV'):'')+'</form>'+reviews(t,m,i,edit)+report(t,m,i,edit)
   }).join('')
   return '<div class="card">'+button('list','Campeonatos')+'<h2>'+esc(t.name)+'</h2>'+controls()+
    (t.closed?'<h3>Campeão: '+team(t,t.champion)+'</h3>':'')+
@@ -3992,9 +4255,9 @@ window.lbSport={arena,profile,duel,buttons,summarize}
   if(e.target.id==='ligaFile'){
    const file=e.target.files[0]
    if(!file)return
-   if(file.size>1000000)return vnote('Use uma cópia de até 1 MB.')
+   if(file.size>6000000)return vnote('Use uma cópia de até 6 MB.')
    file.text().then(text=>run(()=>{
-    const t=Liga.restore(JSON.parse(text))
+    const t=Liga.restore(JSON.parse(text),true)
     if(t.registration)throw Error('Importe uma cópia com jogos já gerados.')
     t.id=Date.now().toString(36)
     if(!t.origin&&typeof file.name==='string')t.origin=/^labriga-([a-z0-9-]+)\.json$/i.exec(file.name)?.[1]
@@ -4013,6 +4276,21 @@ window.lbSport={arena,profile,duel,buttons,summarize}
   if(!f.closest('#liga'))return
   e.preventDefault()
   run(()=>{
+   if(f.hasAttribute('data-review')){
+    if(online||!writable()||phase!==active.stages.length-1)return false
+    const owner=active,t=structuredClone(active),i=+f.dataset.review,d=new FormData(f),kind=e.submitter?.value
+    const record={kind,actor:d.has('actor')?Number(d.get('actor')):'audit',score:d.getAll('goals').map(Number),note:d.get('note'),until:d.get('until')}
+    const commit=proof=>{
+     if(active!==owner||online||!f.isConnected)throw Error('Abra a partida novamente.')
+     Liga.review(t,i,{...record,proof});save(t);vnote(auditLabels[kind])
+    }
+    if(kind==='submit'){
+     f.inert=true
+     proofImage(d.get('proof')).then(image=>run(()=>commit(image))).catch(err=>vnote(err.message)).finally(()=>{f.inert=false})
+     return false
+    }
+    commit();return
+   }
    if(f.id==='ligaEntry'){join(f);return false}
    if(f.hasAttribute('data-report')){
     if(!writable()||active.closed||phase!==active.stages.length-1)return false
@@ -4035,6 +4313,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
    }else{
     if(!writable())return false
     const t=structuredClone(active)
+    if(!online&&t.stages.at(-1).games[+f.dataset.match]?.deadline)throw Error('Envie o print pela confirmação local.')
     Liga.result(t,+f.dataset.match,Array.from(f.querySelectorAll('input'),el=>el.valueAsNumber))
     if(online){send(t);return false}
     save(t);vnote('Placar salvo neste dispositivo.')
@@ -4117,7 +4396,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
  window.lbTvMedia=({host,id,send,video,audio,notice,ended})=>{
   const levels=new Map()
   const links=new Map(),retry=new Map()
-  let speaker=null,gain=null,gameLevel=1,crewLevel=1
+  let speaker=null,gain=null,gameLevel=1,crewLevel=1,lastFrame=0,lastSignal=0
   // O canal opcional só aceita blocos de áudio do aparelho transmissor.
   function gameSound(link,key,channel){
    if(channel.label!=='game-pcm24'){channel.close();return}
@@ -4125,7 +4404,9 @@ window.lbSport={arena,profile,duel,buttons,summarize}
    link.channel=channel
    let next=0,silent=0
    channel.onmessage=({data})=>{
-    if(!alive||links.get(key)!==link||!unlocked||speaker?.state!=='running'||data?.byteLength!==960)return
+    if(!alive||links.get(key)!==link||data?.byteLength!==960)return
+    lastFrame=Date.now()
+    if(!unlocked||speaker?.state!=='running')return
     const now=speaker.currentTime
     if(next>now+.25)return
     if(next<now)next=now+.07
@@ -4135,6 +4416,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
      out[i]=samples.getInt16(i*2,true)/32768
      peak=Math.max(peak,Math.abs(out[i]))
     }
+    if(peak>=0.0001)lastSignal=Date.now()
     if(peak<0.0001){
      if(++silent===250)notice('O aparelho está enviando silêncio. Confira o som e a permissão de captura do jogo.')
     }else{
@@ -4234,6 +4516,17 @@ window.lbSport={arena,profile,duel,buttons,summarize}
   }
   let isHost=false
   return {
+   diagnose(){
+    const track=video.srcObject?.getAudioTracks?.().find(t=>t.readyState==='live')
+    const now=Date.now()
+    if(!gameLevel)return 'O volume do jogo está em zero na cabine.'
+    if(now-lastFrame<3000){
+     if(!unlocked||speaker?.state!=='running')return 'Áudio PCM recebido. Toque em Ativar som para ouvir.'
+     return now-lastSignal<3000?'Sinal de áudio PCM recebido nos últimos três segundos.':'Pacotes PCM recebidos sem sinal audível recente. Confira o jogo e a permissão de captura.'
+    }
+    if(track)return track.muted?'A faixa de áudio está interrompida.':video.muted?'Faixa de áudio disponível. Toque em Ativar som.':'Faixa de áudio ativa. Confira o volume do aparelho.'
+    return 'Sem faixa de áudio ou pacotes PCM recentes. Confira a captura no aparelho transmissor.'
+   },
    attach(person,container){id=person;audio=container},
    async capture(game){
     const stream=await (game?navigator.mediaDevices.getDisplayMedia({
@@ -4364,7 +4657,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
  function panel(s){
   find('#tvBody').innerHTML='<h2>'+esc(s.room.title)+'</h2><div class="tvGrid"><section><video playsinline autoplay muted '+(s.host?'':'controls')+'></video><div id="tvAudio"></div>'+
    '<div class="tvActions"><b id="tvCount"></b>'+(s.host?btn('leave','Encerrar transmissão',true):
-    (document.pictureInPictureEnabled?btn('pip','Janela flutuante'):'')+btn('sound','Ativar som',true)+btn('voices','Silenciar cabine')+btn('leave','Sair da sala'))+'</div>'+
+    btn('mini','Minimizar')+(document.pictureInPictureEnabled?btn('pip','Janela flutuante'):'')+btn('sound','Ativar som',true)+btn('audioCheck','Diagnosticar som')+btn('voices','Silenciar cabine')+btn('leave','Sair da sala'))+'</div>'+
    (s.host?'<p>Você está compartilhando a tela. O chat e o áudio da cabine ficam fora desta transmissão.</p>':'<details class="tvMixer" open><summary>Cabine de transmissão</summary><div id="tvCrew"></div><div id="tvBooth"></div><label>Jogo<input type="range" min="0" max="100" value="100" data-mix="game"></label><label>Vozes<input type="range" min="0" max="100" value="100" data-mix="crew"></label></details>')+
    '<details '+(SS.admin?'open':'')+'><summary>Participantes'+(SS.admin?' e cargos':'')+'</summary><div id="tvPeople"></div></details></section>'+
    (s.host?'':'<section class="tvChat"><h3>Chat da partida</h3><div id="tvLog" role="log"></div><form id="tvTalk"><input aria-label="Mensagem" required maxlength="360" autocomplete="off" placeholder="Comente a partida"><button class="tvPrimary">Enviar</button></form></section>')+'</div>'
@@ -4525,6 +4818,8 @@ window.lbSport={arena,profile,duel,buttons,summarize}
   if(k==='check'){
    const box=find('#tvCheck'),native=window.LabrigaAndroid
    const lines=['WebRTC '+(window.RTCPeerConnection?'disponível':'indisponível')]
+   lines.push('Reprodução de áudio PCM — '+(window.AudioContext?'compatível':'indisponível'))
+   if(native?.gameAudio)lines.push(native.gameAudio()?'Captura de jogos disponível. O eFootball precisa permitir o compartilhamento de áudio.':'Este aparelho não oferece captura de áudio de jogos pelo app.')
    if(native?.permissions){
     const data=JSON.parse(native.permissions())
     for(const name of ['Microfone','Compartilhamento de tela','Áudio interno','Serviço da TV'])if(data[name])lines.push(name+' — '+data[name].status)
@@ -4553,6 +4848,22 @@ window.lbSport={arena,profile,duel,buttons,summarize}
    return
   }
   if(!s||s.owner!==SS)return
+  if(k==='audioCheck')return notice(s.media.diagnose())
+  if(k==='mini'&&!s.host){
+   if(s.mic||find('[data-tv=mic]')?.disabled)return notice('Desligue o microfone da cabine antes de minimizar.')
+   if(document.pictureInPictureElement)return notice('Feche a janela flutuante antes de minimizar.')
+   const video=find('.tvGrid video')
+   if(!video)return
+   dock=document.createElement('aside')
+   dock.id='tvMini';dock.setAttribute('aria-label',s.room.title)
+   dock.innerHTML='<button type="button">Voltar ao chat</button><button type="button">Fechar</button>'
+   dock.firstChild.onclick=()=>window.lbTV('',s.room.id)
+   dock.lastChild.onclick=close
+   document.body.appendChild(dock)
+   dialog.close();video.controls=false;dock.prepend(video)
+   video.play().catch(()=>{})
+   return
+  }
   if(k==='sound'||k==='voices'){
    if(k==='voices')s.voices=!s.voices
    s.media.sound(s.voices)
@@ -4593,6 +4904,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
    dock.querySelector('.liveScreen')?.remove()
    const b=dock.querySelector('[data-news^="preview-"]')
    if(b)b.hidden=false
+   if(dock.id==='tvMini')dock.remove()
    dock=null
   }
  }
@@ -4618,7 +4930,7 @@ window.lbSport={arena,profile,duel,buttons,summarize}
 
  window.lbTV=(title='',roomId='',card=null)=>{
   if(dialog&&dock&&current){
-   if(current.room.id===roomId){undock();dialog.showModal();return}
+   if(current.room.id===roomId||(!roomId&&dock.id==='tvMini'&&!title)){undock();dialog.showModal();return}
    close()
   }
   if(dialog)return
