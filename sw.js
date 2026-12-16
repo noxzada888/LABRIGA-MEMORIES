@@ -1,6 +1,6 @@
 // Só guarda arquivos estáticos da própria instalação. A API e links de login ficam fora.
 const prefix='labriga-'+self.registration.scope+'-'
-const version=prefix+'5fbbb260f98f4a9d'
+const version=prefix+'0cfdd7e8ce2ccdbb'
 const files=['index.html','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png']
 const url=file=>new URL(file,self.registration.scope).href
 self.addEventListener('push',event=>event.waitUntil((async()=>{
@@ -26,7 +26,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await cache.addAll(files.map(f=>new Request(url(f),{cache:'reload'})))
  const page=await cache.match(url('index.html'))
  if((await page.text()).includes('src="navegacao.js"'))
-  await cache.addAll(['navegacao.css','tv.css','feed.css','comunidade.js','feed.js','navegacao.js','contas.js','liga.js','memorial.js','campeonatos.js','tv-media.js','tv.js'].map(url))
+  await cache.addAll(['tokens.css','sistema.css','navegacao.css','tv.css','feed.css','comunidade.js','update.js','x1.js','x1.css','feed.js','fila.js','central.js','esporte.js','navegacao.js','contas.js','liga.js','memorial.js','campeonatos.js','tv-media.js','tv.js'].map(url))
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key)
